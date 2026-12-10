@@ -1,0 +1,83 @@
+<section class="presence section" id="presence">
+  <div class="wrap grid">
+    <div>
+      <h2 data-reveal>Still here.<br />Still green.</h2>
+      <p class="lead" data-reveal>Teams and Slack mark you <strong>Away</strong> when your Mac sees no input. Vigil moves the pointer one pixel and back after a minute of quiet, so your status never flips while you work.</p>
+    </div>
+    <div class="card" data-reveal data-presence>
+      <div class="who">
+        <span class="avatar" aria-hidden="true">EG<span class="dot" data-dot></span></span>
+        <div>
+          <p class="name">You</p>
+          <p class="status" data-status aria-live="polite">Available</p>
+        </div>
+      </div>
+      <div class="meter">
+        <p>Idle for <span data-idle>0:00</span></p>
+        <div class="track"><span data-fill></span></div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked data-vigil />
+        <span class="knob" aria-hidden="true"></span>
+        Vigil is on
+      </label>
+      <p class="note">Simulation, 10× speed.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { padding: 32px; border-radius: 32px; background: linear-gradient(180deg, var(--raised), var(--surface)); border: 1px solid var(--line); display: grid; gap: 28px; }
+  .who { display: flex; gap: 16px; align-items: center; }
+  .avatar { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #2c2c2e; font-weight: 600; }
+  .dot { position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%; background: var(--green); border: 3px solid var(--raised); transition: background 0.5s; }
+  .card.away .dot { background: var(--amber); }
+  .name { font-weight: 600; }
+  .status { color: var(--muted); font-size: 15px; }
+  .meter p { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .track { margin-top: 10px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+  .track span { display: block; height: 100%; width: 0; background: var(--ink); border-radius: inherit; }
+  .switch { display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; }
+  .knob { width: 50px; height: 30px; border-radius: 999px; background: #3a3a3c; position: relative; transition: background 0.3s; }
+  .knob::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.4s var(--spring); }
+  .switch input:checked + .knob { background: var(--green); }
+  .switch input:checked + .knob::after { transform: translateX(20px); }
+  .switch input:focus-visible + .knob { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .note { font-size: 12px; color: var(--faint); }
+</style>
+
+<script>
+  function mount() {
+    const card = document.querySelector<HTMLElement>('[data-presence]');
+    if (!card || card.dataset.wired) return;
+    card.dataset.wired = '1';
+    const idleEl = card.querySelector<HTMLElement>('[data-idle]')!;
+    const fill = card.querySelector<HTMLElement>('[data-fill]')!;
+    const status = card.querySelector<HTMLElement>('[data-status]')!;
+    const vigil = card.querySelector<HTMLInputElement>('[data-vigil]')!;
+    const label = vigil.parentElement!;
+    const awayAfter = 300, nudgeAfter = 60;
+    let idle = 0;
+    const render = () => {
+      const away = idle >= awayAfter;
+      card.classList.toggle('away', away);
+      status.textContent = away ? 'Away' : 'Available';
+      idleEl.textContent = `${Math.floor(idle / 60)}:${String(idle % 60).padStart(2, '0')}`;
+      fill.style.width = `${Math.min(100, (idle / awayAfter) * 100)}%`;
+      label.lastChild!.textContent = vigil.checked ? ' Vigil is on' : ' Vigil is off';
+    };
+    const timer = setInterval(() => {
+      if (!document.body.contains(card)) return clearInterval(timer);
+      idle += 10;
+      if (vigil.checked && idle >= nudgeAfter) idle = 0;
+      if (idle > awayAfter + 60) idle = 0;
+      render();
+    }, 1000);
+    vigil.addEventListener('change', () => { idle = 0; render(); });
+    render();
+  }
+  document.addEventListener('astro:page-load', mount);
+</script>

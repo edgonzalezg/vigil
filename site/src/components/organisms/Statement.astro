@@ -1,0 +1,12 @@
+---
+const text = 'Step away for coffee. Read the long doc. Wait out the build. Your Mac stays on, and nobody sees you as Away.';
+---
+<section class="statement wrap section">
+  <p data-words aria-label={text}>
+    {text.split(' ').map((word) => <span aria-hidden="true">{word} </span>)}
+  </p>
+</section>
+
+<style>
+  p { font-size: clamp(36px, 5.4vw, 68px); line-height: 1.1; font-weight: 700; letter-spacing: -0.035em; max-width: 20ch; }
+</style>

@@ -1,0 +1,68 @@
+---
+import LiquidSegments from '../molecules/LiquidSegments.astro';
+---
+<section class="durations section" id="durations">
+  <div class="wrap">
+    <h2 data-reveal>As long as<br />you need.</h2>
+    <p class="lead" data-reveal>Pick a duration, or a time to stop. <strong>Drag the glass bubble</strong>, just like in the app. Running late? Add fifteen minutes without starting over.</p>
+
+    <div class="demo" data-reveal>
+      <LiquidSegments id="duration-seg" label="Keep awake for" items={['∞', '30 min', '1 h', '2 h', 'Until 18:00']} selected={2} />
+      <div class="readout" aria-live="polite">
+        <p class="state">Awake</p>
+        <p class="left" data-left>1 h left</p>
+        <p class="ends" data-ends></p>
+        <button type="button" class="extend" data-extend>+15 min</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo { margin-top: 64px; padding: clamp(24px, 5vw, 56px); border-radius: 40px; background: linear-gradient(180deg, var(--raised), var(--surface)); border: 1px solid var(--line); display: grid; gap: 40px; max-width: 720px; }
+  .readout { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 24px; }
+  .state { grid-column: 1; font-size: 15px; color: var(--muted); }
+  .left { grid-column: 1; font-size: clamp(48px, 7vw, 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ends { grid-column: 1; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.47em; }
+  .extend { grid-column: 2; grid-row: 2 / 4; align-self: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; backdrop-filter: blur(20px); transition: transform 0.4s var(--spring), background 0.2s; }
+  .extend:hover { background: rgb(255 255 255 / 0.12); }
+  .extend:active { transform: scale(0.94); }
+  .extend[disabled] { opacity: 0.35; cursor: default; }
+</style>
+
+<script>
+  function mount() {
+    const seg = document.getElementById('duration-seg');
+    const left = document.querySelector<HTMLElement>('[data-left]');
+    const ends = document.querySelector<HTMLElement>('[data-ends]');
+    const extend = document.querySelector<HTMLButtonElement>('[data-extend]');
+    if (!seg || !left || !ends || !extend || seg.dataset.wired) return;
+    seg.dataset.wired = '1';
+
+    const minutes: (number | null | 'until')[] = [null, 30, 60, 120, 'until'];
+    let end: Date | null = null;
+    const time = (d: Date) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const spoken = (ms: number) => {
+      const total = Math.max(0, Math.round(ms / 60000));
+      const h = Math.floor(total / 60), m = total % 60;
+      return h && m ? `${h} h ${m} min left` : h ? `${h} h left` : `${m} min left`;
+    };
+    const render = () => {
+      extend.disabled = !end;
+      if (!end) { left.textContent = 'Until you stop it'; ends.textContent = 'No timer running'; return; }
+      left.textContent = spoken(end.getTime() - Date.now());
+      ends.textContent = `Ends at ${time(end)}`;
+    };
+    const pick = (index: number) => {
+      const choice = minutes[index];
+      if (choice === null) end = null;
+      else if (choice === 'until') { const d = new Date(); d.setHours(18, 0, 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1); end = d; }
+      else end = new Date(Date.now() + choice * 60000);
+      render();
+    };
+    seg.addEventListener('change', (e) => pick((e as CustomEvent<number>).detail));
+    extend.addEventListener('click', () => { if (end) { end = new Date(end.getTime() + 15 * 60000); render(); } });
+    pick(2);
+  }
+  document.addEventListener('astro:page-load', mount);
+</script>

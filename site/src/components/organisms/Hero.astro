@@ -1,0 +1,33 @@
+---
+import Button from '../atoms/Button.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="hero" data-hero>
+  <div class="copy wrap" data-hero-copy>
+    <h1>Vigil.</h1>
+    <p class="lead">Your Mac stays awake. <strong>Your status stays green.</strong></p>
+    <div class="actions">
+      <Button href="https://github.com/edgonzalezg/vigil/releases/latest">Download for macOS</Button>
+      <Button href="https://github.com/edgonzalezg/vigil" variant="link" external>View source ›</Button>
+    </div>
+    <p class="req">Free and open source · macOS 26 Tahoe or later · Apple silicon</p>
+  </div>
+  <div class="stage">
+    <figure class="shot" data-hero-shot>
+      <img src={`${base}/media/panel-drag.webp`} width="640" height="600" alt="Vigil's menu bar panel in dark mode, with its glass tab bubble being dragged from Status to Auto." fetchpriority="high" />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 190vh; padding-top: 140px; }
+  .copy { position: relative; z-index: 2; text-align: center; }
+  h1 { font-size: clamp(88px, 15vw, 200px); line-height: 0.9; letter-spacing: -0.055em; }
+  .lead { margin: 40px auto 0; }
+  .actions { margin-top: 36px; display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .req { margin-top: 20px; font-size: 14px; color: var(--faint); }
+  .stage { position: sticky; top: 12vh; margin-top: 64px; perspective: 1400px; display: grid; place-items: center; }
+  .shot { margin: 0; width: min(560px, 86vw); border-radius: 36px; overflow: hidden; box-shadow: 0 60px 120px -20px rgb(0 0 0 / 0.9), 0 0 0 1px var(--line); transform-origin: 50% 100%; }
+  .shot img { width: 100%; height: auto; }
+  .stage::before { content: ''; position: absolute; inset: 10% 15% -10%; background: radial-gradient(closest-side, rgb(120 140 200 / 0.25), transparent); filter: blur(40px); z-index: -1; }
+</style>

@@ -1,0 +1,25 @@
+---
+const rows = [
+  ['Shortcut', 'Turn Vigil on or off from anywhere with ⌃⌥⌘V.'],
+  ['Display', 'Keep the screen on, or let only the screen sleep while the Mac keeps working.'],
+  ['Login', 'Opens at login and lives in the menu bar. No Dock icon.'],
+  ['Permissions', 'Accessibility is used only to nudge the pointer. Nothing else.'],
+  ['Privacy', 'No account, no analytics, no network requests.'],
+  ['Built with', 'Swift and SwiftUI with Liquid Glass. MIT licensed.'],
+];
+---
+<section class="details section">
+  <div class="wrap">
+    <h2 data-reveal>The small things.</h2>
+    <dl data-reveal>
+      {rows.map(([term, desc]) => (<div><dt>{term}</dt><dd>{desc}</dd></div>))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  dl { margin: 56px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); border-top: 1px solid var(--line); }
+  dl div { padding: 28px 24px 28px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; font-size: 19px; }
+  dd { margin: 6px 0 0; color: var(--muted); max-width: 36ch; }
+</style>

@@ -1,0 +1,44 @@
+---
+// 1280×640 social card; captured to public/og.png by scripts/og.sh.
+import '../styles/global.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const durations = ['∞', '30 min', '1 h', '2 h', 'Until'];
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Vigil social card</title></head>
+  <body>
+    <div class="card">
+      <div class="brand">
+        <img src={`${base}/media/vigil-icon.svg`} width="96" height="96" alt="" />
+        <h1>Vigil</h1>
+      </div>
+      <p class="line">Your Mac stays awake. <strong>Your status stays green.</strong></p>
+      <div class="row">
+        <div class="seg" aria-hidden="true">
+          <span class="bubble"></span>
+          {durations.map((d, i) => <span class:list={['item', { on: i === 2 }]}>{d}</span>)}
+        </div>
+        <div class="status"><span class="dot"></span>Available</div>
+      </div>
+      <p class="foot">Free and open source menu bar app for macOS</p>
+    </div>
+  </body>
+</html>
+
+<style>
+  body { margin: 0; }
+  .card { width: 1280px; height: 640px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; justify-content: center; gap: 36px; background: radial-gradient(900px 520px at 50% 115%, rgb(110 130 190 / 0.32), transparent 70%), #000; }
+  .brand { display: flex; align-items: center; gap: 28px; }
+  h1 { font-size: 128px; line-height: 1; letter-spacing: -0.05em; }
+  .line { font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; color: var(--muted); max-width: 30ch; }
+  .line strong { color: var(--ink); }
+  .row { display: flex; align-items: center; gap: 28px; }
+  .seg { position: relative; display: grid; grid-template-columns: repeat(5, 120px); padding: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.09); border: 1px solid var(--line); }
+  .bubble { position: absolute; top: 6px; bottom: 6px; left: calc(6px + 240px); width: 120px; border-radius: 999px; background: var(--glass-strong); box-shadow: 0 8px 24px rgb(0 0 0 / 0.5); }
+  .item { position: relative; text-align: center; padding: 14px 0; font-size: 24px; font-weight: 500; color: var(--muted); }
+  .item.on { color: #000; font-weight: 700; }
+  .status { display: flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; background: rgb(255 255 255 / 0.09); border: 1px solid var(--line); font-size: 24px; font-weight: 600; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgb(48 209 88 / 0.18); }
+  .foot { font-size: 22px; color: var(--faint); }
+</style>

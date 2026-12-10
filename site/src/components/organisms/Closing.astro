@@ -1,0 +1,27 @@
+---
+import Button from '../atoms/Button.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="closing section" id="open-source">
+  <div class="wrap center">
+    <img class="icon" src={`${base}/media/vigil-icon.svg`} width="160" height="160" alt="Vigil app icon: a white eye on a graphite tile." data-reveal />
+    <h2 data-reveal>Free. Open source.<br />Yours.</h2>
+    <p class="lead" data-reveal>Read every line, build it yourself, or just download it.</p>
+    <div class="actions" data-reveal>
+      <Button href="https://github.com/edgonzalezg/vigil/releases/latest">Download for macOS</Button>
+      <Button href="https://github.com/edgonzalezg/vigil" variant="glass" external>Star on GitHub</Button>
+    </div>
+    <p class="req">macOS 26 Tahoe or later · Apple silicon</p>
+    <p class="coffee">Vigil is free. If it keeps you green, <a href="https://buymeacoffee.com/edggdev" rel="noopener" target="_blank">buy me a coffee</a>.</p>
+  </div>
+</section>
+
+<style>
+  .center { text-align: center; display: grid; justify-items: center; }
+  .icon { width: 160px; height: 160px; margin-bottom: 40px; filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.8)); }
+  .lead { margin-inline: auto; }
+  .actions { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .req { margin-top: 20px; font-size: 14px; color: var(--faint); }
+  .coffee { margin-top: 48px; color: var(--muted); }
+  .coffee a { color: var(--ink); }
+</style>

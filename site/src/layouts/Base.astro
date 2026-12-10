@@ -1,0 +1,44 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/organisms/Nav.astro';
+import '../styles/global.css';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(`${base}/og.png`, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <Nav />
+    <main transition:animate="fade"><slot /></main>
+    <footer class="foot wrap">
+      <p>Vigil is free and open source under the MIT License.</p>
+      <p><a href={`${base}/privacy`}>Privacy</a> · <a href="https://github.com/edgonzalezg/vigil">GitHub</a> · <a href="https://buymeacoffee.com/edggdev" rel="noopener" target="_blank">Buy me a coffee</a></p>
+    </footer>
+    <script>
+      import { mountMotion } from '../scripts/motion';
+      mountMotion();
+    </script>
+  </body>
+</html>
+
+<style>
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 28px 40px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--ink); }
+</style>

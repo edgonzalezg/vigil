@@ -1,0 +1,40 @@
+<section class="auto section" id="automatic">
+  <div class="wrap">
+    <h2 data-reveal>It knows<br />your hours.</h2>
+    <p class="lead" data-reveal>Set your work hours once. Vigil turns itself on at the start of the day and off at the end. It can also stay on <strong>while Zoom, Keynote or OBS are open</strong>, or any app you choose.</p>
+
+    <div class="day" data-reveal aria-label="Example day: awake from 07:00 to 18:00">
+      <div class="band" style="--from: 7; --to: 18"><span>07:00 – 18:00</span></div>
+      <span class="now" data-now aria-hidden="true"></span>
+      <ol class="hours" aria-hidden="true">
+        {[0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => <li style={`--h:${h}`}>{String(h).padStart(2, '0')}</li>)}
+      </ol>
+    </div>
+    <ul class="apps" data-reveal>
+      <li>Zoom</li><li>Keynote</li><li>OBS</li><li class="add">+ any running app</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .day { position: relative; margin-top: 72px; height: 120px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); }
+  .band { position: absolute; top: 18px; bottom: 44px; left: calc(var(--from) / 24 * 100%); width: calc((var(--to) - var(--from)) / 24 * 100%); border-radius: 14px; background: var(--glass-strong); color: #000; display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .now { position: absolute; top: 10px; bottom: 36px; width: 2px; background: var(--ink); left: calc(var(--t, 0.5) * 100%); box-shadow: 0 0 0 4px rgb(0 0 0 / 0.6); }
+  .hours { position: absolute; inset: auto 0 12px; margin: 0; padding: 0; list-style: none; height: 18px; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .hours li { position: absolute; left: calc(var(--h) / 24 * 100%); transform: translateX(-50%); }
+  .hours li:first-child { transform: none; }
+  .hours li:last-child { transform: translateX(-100%); }
+  .apps { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+  .apps li { padding: 10px 18px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font-weight: 500; }
+  .apps .add { color: var(--muted); border-style: dashed; background: none; }
+</style>
+
+<script>
+  function mount() {
+    const now = document.querySelector<HTMLElement>('[data-now]');
+    if (!now) return;
+    const d = new Date();
+    now.style.setProperty('--t', String((d.getHours() * 60 + d.getMinutes()) / 1440));
+  }
+  document.addEventListener('astro:page-load', mount);
+</script>

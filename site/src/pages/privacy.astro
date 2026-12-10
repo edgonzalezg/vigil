@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy · Vigil" description="Vigil collects no data.">
+  <article class="wrap doc">
+    <h1>Privacy</h1>
+    <p class="lead">Vigil collects nothing.</p>
+    <h2>Data</h2>
+    <p>Vigil has no account, no analytics and makes no network requests. Your settings stay in your Mac's preferences.</p>
+    <h2>Accessibility access</h2>
+    <p>macOS asks you to allow Accessibility so Vigil can move the pointer one pixel and back when you have been idle. Chat apps such as Microsoft Teams and Slack read that as activity and keep you Available. Vigil does not read your screen, keystrokes or other apps.</p>
+    <h2>Power</h2>
+    <p>To keep your Mac awake, Vigil uses the same power assertion as the built-in <code>caffeinate</code> command. It releases it when you turn Vigil off or quit.</p>
+  </article>
+</Base>
+
+<style>
+  .doc { max-width: 680px; padding-block: 160px 120px; }
+  h1 { font-size: clamp(48px, 7vw, 80px); }
+  .lead { margin-top: 12px; }
+  h2 { margin-top: 56px; font-size: 28px; }
+  h2 + p { margin-top: 12px; color: var(--muted); line-height: 1.6; }
+  code { font-family: var(--mono); font-size: 0.9em; }
+</style>
